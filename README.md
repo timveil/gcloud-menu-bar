@@ -59,7 +59,6 @@ gem install xcpretty
 │   ├── GCloudManager.swift            # All gcloud CLI interaction (@Observable)
 │   ├── Models.swift                   # Data types (Sendable, AuthStatus, TokenInfo)
 │   └── Views/MenuBarView.swift        # Popover UI
-├── original/                          # Original prototype (reference only)
 └── project.yml                        # xcodegen spec → GCloudMenuBar.xcodeproj
 ```
 
@@ -269,3 +268,7 @@ Until then, sign and notarize locally with `make export` and upload the resultin
 | `LSUIElement = true` | Pure menu bar agent — no Dock icon, no App Switcher entry |
 | Hardened Runtime ON | Required for Developer ID notarization |
 | Sandbox OFF | Required for `Process()` shell execution and `NSAppleScript` |
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE).

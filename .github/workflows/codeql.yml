@@ -34,6 +34,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # Before init: once CodeQL's tracer is active, brew sees a Rosetta
+      # environment and refuses to install into /opt/homebrew.
+      - name: Generate Xcode project
+        if: matrix.build-mode == 'manual'
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
       - uses: github/codeql-action/init@v4
         with:
           languages: ${{ matrix.language }}
@@ -42,8 +50,6 @@ jobs:
       - name: Build
         if: matrix.build-mode == 'manual'
         run: |
-          brew install xcodegen
-          xcodegen generate
           xcodebuild \
             -scheme GCloudMenuBar \
             -configuration Debug \
